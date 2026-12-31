@@ -38,6 +38,12 @@ const patchedPackages = [
     nodeModulesPath: "node_modules/@mattermost/react-native-paste-input",
     patchPrefix: "@mattermost+react-native-paste-input+",
   },
+  // Unwrap the ESM default export of decode-uri-component 0.5.1 (patched
+  // version) so the CJS query-string 7 can call it as a function.
+  {
+    nodeModulesPath: "node_modules/query-string",
+    patchPrefix: "query-string+",
+  },
   {
     nodeModulesPath: "packages/server/node_modules/@opencode-ai/sdk",
     patchPrefix: "@opencode-ai+sdk+",
